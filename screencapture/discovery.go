@@ -67,7 +67,12 @@ const (
 	//UsbMuxSubclass is the subclass used for USBMux USB configuration.
 	UsbMuxSubclass = gousb.ClassApplication
 	//QuicktimeSubclass is the subclass used for the Quicktime USB configuration.
-	QuicktimeSubclass gousb.Class = 0x2A
+	//
+	// iostream patch: pre-iPhone-14 used 0x2A. iPhone 14 / 15 / 16 renumbered
+	// this to 0xFD. The rest of the QT protocol (3 vendor-specific interfaces
+	// with bulk in/out endpoints) appears identical, so flipping the constant
+	// is enough for newer hardware.
+	QuicktimeSubclass gousb.Class = 0xFD
 )
 
 // FindIosDevices finds iOS devices connected on USB ports by looking for their
